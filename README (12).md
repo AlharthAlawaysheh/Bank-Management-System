@@ -44,7 +44,6 @@
   - [Short-Term](#short-term)
   - [Medium-Term](#medium-term)
   - [Long-Term](#long-term)
-- [Author / Contact](#author--contact)
 
 ---
 
@@ -438,13 +437,3 @@ The items below are drawn from verified defects and pending cross-project depend
 - Consider `SYSUTCDATETIME()` in place of `sysdatetime()` to align the database clock with `DateTime.UtcNow` used for refresh-token expiry
 - Register `BCryptHasher` and `SHAHasher` as `Singleton` (both are stateless)
 - Wrap `UnitOfWork.RollbackTransactionAsync` in `try / finally` so `_transaction` is disposed even if `RollbackAsync` throws
-
----
-
-## Author / Contact
-
-- GitHub: [@<YOUR_USERNAME>](https://github.com/<YOUR_USERNAME>)
-- LinkedIn: [<YOUR_NAME>](https://www.linkedin.com/in/<YOUR_HANDLE>)
-- Email: <YOUR_EMAIL>
-
----

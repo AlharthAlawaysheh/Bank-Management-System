@@ -38,10 +38,6 @@
   - [Endpoint Groups](#endpoint-groups)
 - [Design Decisions & Trade-offs](#design-decisions--trade-offs)
 - [Honesty Note — What Is Not Claimed](#honesty-note--what-is-not-claimed)
-- [Roadmap / Future Improvements](#roadmap--future-improvements)
-  - [Short-Term](#short-term)
-  - [Medium-Term](#medium-term)
-  - [Long-Term](#long-term)
 
 ---
 

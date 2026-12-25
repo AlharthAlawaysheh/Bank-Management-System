@@ -23,7 +23,6 @@
 - [Solution Structure](#solution-structure)
 - [Security Implementation](#security-implementation)
   - [Implemented Mechanisms](#implemented-mechanisms)
-  - [Known Security Limitations (Disclosed)](#known-security-limitations-disclosed)
 - [Database & Persistence Highlights](#database--persistence-highlights)
   - [EF Core Configuration (`Bank_Infrastructure`)](#ef-core-configuration-bank_infrastructure)
   - [Repository Pattern (`Bank_Application` contracts + `Bank_Infrastructure` implementations)](#repository-pattern-bank_application-contracts--bank_infrastructure-implementations)
@@ -236,24 +235,6 @@ flowchart LR
   - `UnauthorizedAccessException` → 401
   - `KeyNotFoundException` → 404
   - `Exception` → 500
-
-### Known Security Limitations (Disclosed)
-
-- `GlobalExceptionMiddleware` returns `ex.Message` on 500 responses
-- No `ILogger` anywhere in the pipeline — exceptions are not logged
-- `UseRateLimiter()` is registered after `UseAuthentication()` and `UseAuthorization()`, leaving `[Authorize]` endpoints open to unauthenticated floods before rate limiting applies
-- No `UseForwardedHeaders()` middleware — IP-based rate-limit partitions collapse behind reverse proxies
-- No `UseHsts()` middleware
-- No `X-Content-Type-Options: nosniff` response header
-- No account lockout after failed login attempts (rate limiting is currently per-IP only)
-- `ClockSkew = TimeSpan.Zero` — susceptible to clock drift between servers
-- `TokenValidationParameters` does not set `ValidAlgorithms`
-- File download endpoint passes route parameter to `Path.Combine("C:\Bank\", fileName)` without path sanitization
-- Two auth ordering issues in `Bank_Application`:
-  - `AuthService.RefreshAsync` saves the new token before validating user status
-  - `UserService.ActivateAsync` activates the user before verifying the activation code
-- CORS origins hardcoded to `http://localhost:5087` and `https://localhost:7056`
-
 ---
 
 ## Database & Persistence Highlights

@@ -28,7 +28,6 @@
   - [Repository Pattern (`Bank_Application` contracts + `Bank_Infrastructure` implementations)](#repository-pattern-bank_application-contracts--bank_infrastructure-implementations)
   - [Unit of Work (`Bank_Infrastructure`)](#unit-of-work-bank_infrastructure)
   - [Query Extensions](#query-extensions)
-  - [Not Evidenced (Disclosed)](#not-evidenced-disclosed)
 - [Getting Started](#getting-started)
   - [Prerequisites](#prerequisites)
   - [Configuration](#configuration)
@@ -264,14 +263,6 @@ flowchart LR
 ### Query Extensions
 
 - 1 `KeysetPagination<T>` extension using `LastSeenID` + `OrderByDescending` + `Take(N+1)`
-
-### Not Evidenced (Disclosed)
-
-- No EF Core migrations (migration file count = 0)
-- No `HasData` seed data (seed declaration count = 0)
-- No `IDesignTimeDbContextFactory`
-- No optimistic concurrency tokens (`[Timestamp]` / `IsRowVersion`) on any entity
-- No `CHECK` constraints for value-range validation
 
 ---
 

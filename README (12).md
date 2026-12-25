@@ -1,6 +1,6 @@
 <!-- PARTIAL: Repository metadata (name, URL, author, license) has not been supplied. Sections 9 (Getting Started) and 15 (License) are rendered with placeholders and marked "Pending — see Repository Metadata". Target .NET framework version, migration strategy, seed data, and configuration schema are not established by the reviewed evidence. Sections 14 and 15 require author-supplied values before publication. -->
 
-# Bank_Solution — .NET Banking System
+# Banking Management System | Clean Architecture, C# Rich Domain Model, EF Core, JWT API, .NET Banking System
 
 > Four-project .NET solution modeling banking invariants in a rich domain model, orchestrating use cases through 15 services, persisting via EF Core on SQL Server, and exposing 83 JWT-secured REST endpoints.
 

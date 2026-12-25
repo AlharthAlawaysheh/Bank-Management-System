@@ -13,6 +13,42 @@
 
 ---
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Architecture Overview](#architecture-overview)
+  - [Layer Responsibilities](#layer-responsibilities)
+- [Key Engineering Highlights](#key-engineering-highlights)
+- [Tech Stack](#tech-stack)
+- [Solution Structure](#solution-structure)
+- [Security Implementation](#security-implementation)
+  - [Implemented Mechanisms](#implemented-mechanisms)
+  - [Known Security Limitations (Disclosed)](#known-security-limitations-disclosed)
+- [Database & Persistence Highlights](#database--persistence-highlights)
+  - [EF Core Configuration (`Bank_Infrastructure`)](#ef-core-configuration-bank_infrastructure)
+  - [Repository Pattern (`Bank_Application` contracts + `Bank_Infrastructure` implementations)](#repository-pattern-bank_application-contracts--bank_infrastructure-implementations)
+  - [Unit of Work (`Bank_Infrastructure`)](#unit-of-work-bank_infrastructure)
+  - [Query Extensions](#query-extensions)
+  - [Not Evidenced (Disclosed)](#not-evidenced-disclosed)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Configuration](#configuration)
+  - [Setup](#setup)
+- [API Documentation](#api-documentation)
+  - [Framework and Tooling](#framework-and-tooling)
+  - [Endpoint Summary](#endpoint-summary)
+  - [Endpoint Groups](#endpoint-groups)
+- [Design Decisions & Trade-offs](#design-decisions--trade-offs)
+- [Honesty Note — What Is Not Claimed](#honesty-note--what-is-not-claimed)
+- [Roadmap / Future Improvements](#roadmap--future-improvements)
+  - [Short-Term](#short-term)
+  - [Medium-Term](#medium-term)
+  - [Long-Term](#long-term)
+- [Author / Contact](#author--contact)
+- [License](#license)
+
+---
+
 ## Overview
 
 **Bank_Solution** is a four-project .NET banking platform covering customer and employee identity management, account lifecycle, and financial operations (deposit, withdraw, transfer, and operation fees). Dependencies point inward through the layers: `Bank_Domain` holds the business model with zero outbound dependencies; `Bank_Application` orchestrates use cases and declares repository contracts; `Bank_Infrastructure` implements those contracts with EF Core and SQL Server; and `Bank_API` exposes the HTTP surface.

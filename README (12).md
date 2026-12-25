@@ -45,7 +45,6 @@
   - [Medium-Term](#medium-term)
   - [Long-Term](#long-term)
 - [Author / Contact](#author--contact)
-```- [License](#license)```
 
 ---
 
@@ -449,9 +448,3 @@ The items below are drawn from verified defects and pending cross-project depend
 - Email: <YOUR_EMAIL>
 
 ---
-```
-## License
-
-`<LICENSE>` — to be supplied by repository metadata.
-
-No license is established by the reviewed source. See `LICENSE` in the repository root for the current terms. If no `LICENSE` file is present, the repository default (all rights reserved) applies.```

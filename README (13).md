@@ -14,6 +14,7 @@
 ## Table of Contents
 
 - [Overview](#overview)
+- [Core Business Workflows](#Core-Business-Workflows)
 - [Architecture Overview](#architecture-overview)
   - [Layer Responsibilities](#layer-responsibilities)
 - [Key Engineering Highlights](#key-engineering-highlights)
@@ -52,6 +53,16 @@
 **Banking Management System** is a four-project .NET banking platform covering customer and employee identity management, account lifecycle, and financial operations (deposits, withdrawals, account openings, and transfers). Dependencies point inward through the layers: `Bank_Domain` holds the business model with zero outbound dependencies; `Bank_Application` orchestrates use cases and declares repository contracts; `Bank_Infrastructure` implements those contracts with EF Core and SQL Server; and `Bank_API` exposes the HTTP surface.
 
 The domain layer follows a rich domain model — encapsulated entities with guarded state transitions and factory-based construction. The API is protected by JWT bearer authentication and a two-tier authorization system (role-based and resource-ownership policies). Twenty-four database-level unique indexes reinforce business-key uniqueness.
+
+---
+
+## Core Business Workflows
+
+**Account opening** — A `Person` is registered → a `User` is created in `Pending` status → the activation code is verified (`UserService.ActivateAsync`) → an `Account` is opened with a linked `AccountType` and `Currency` via an `OPEN_ACC` operation → the operation is recorded in the `Operation` table and linked 1:1 to the account (`Account.CreatedByOperationId`).
+
+**Atomic financial operations** — Deposit, withdraw, and transfer are orchestrated by `OperationProcessor.ProcessOperation` inside a single `UnitOfWork` transaction: an `Operation` row is created, `Transaction` rows are linked to it, the account balance is debited/credited via domain methods (`_DeductFromBalance`, `_CreditToBalance`), fees and taxes are computed, currency conversion uses `RateInDollar` (`decimal(18, 6)`), and a `TransferOperation` pairs the sender and receiver transactions — all committed or rolled back as one unit.
+
+**Employee & authorization model** — Employees have a self-referencing manager hierarchy (`Employee.ManagerId`). Authorization is two-tier: 4 role-based policies (`AdminOnly`, `EmployeeOrAdmin`, `ClientOrAdmin`, `ClientOnly`) and 5 resource-owner policies (`ClientOwner`, `ClientOwnerOrAdmin`, `ClientOwnerOrEmployeeOrAdmin`, `EmployeeOwnerOrAdmin`, `UserOwnerOrAdmin`) enforced via `AuthorizationHandler<TRequirement, int>` — a client cannot read or modify another client's accounts, transactions, or profile.
 
 ---
 
